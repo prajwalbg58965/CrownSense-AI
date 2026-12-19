@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Video datasets and recordings
+data/videos/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model weights (keep locally)
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Local databases and generated files
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
+
+*.wmv
+*.flv
+data/*.db-*

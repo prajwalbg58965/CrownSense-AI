@@ -1,0 +1,10 @@
+ultralytics>=8.3
+opencv-python
+numpy
+fastapi
+uvicorn[standard]
+pydantic
+pytest
+# later phases
+# transformers, torch   (report triage with DistilBERT)
+# python-telegram-bot   (messaging-bot reporting)
