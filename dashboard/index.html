@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CrowdSense — Surveillance Command Centre</title>
+  <title>CrowdSense — Intelligent Crowd Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,85 +13,51 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Collapsible Command Sidebar -->
-    <aside id="appSidebar" class="sidebar" aria-label="Primary navigation">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary navigation">
       <div class="sidebar-brand">
-        <div class="brand-left">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </div>
-          <div class="brand-copy">
-            <div class="brand-title">CrowdSense</div>
-            <div class="brand-sub">Surveillance Ops</div>
-          </div>
-        </div>
-        <button id="sidebarToggleBtn" type="button" class="icon-btn" title="Collapse sidebar" aria-label="Toggle sidebar" aria-expanded="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 18l-6-6 6-6" />
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+            <circle cx="12" cy="12" r="3" />
           </svg>
-        </button>
+        </div>
+        <div>
+          <div class="brand-title">CrowdSense</div>
+          <div class="brand-sub">AI Crowd Intelligence</div>
+        </div>
       </div>
 
       <nav class="side-nav">
-        <button type="button" class="nav-link active" data-view="live" aria-current="page" title="Live Monitoring">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="14" height="14" rx="2" /><path d="M16 10l6-3v10l-6-3z" /></svg>
-          <span class="nav-label">Live Monitoring</span>
-          <span class="nav-live-dot" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="nav-link" data-view="overview" title="Operations Overview">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg>
+        <button type="button" class="nav-link active" data-view="overview" aria-current="page">
           <span class="nav-label">Operations Overview</span>
         </button>
-        <button type="button" class="nav-link" data-view="zones" title="Zone Management">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2" /></svg>
+        <button type="button" class="nav-link" data-view="live">
+          <span class="nav-label">Live Monitoring</span>
+        </button>
+        <button type="button" class="nav-link" data-view="zones">
           <span class="nav-label">Zone Management</span>
         </button>
-        <button type="button" class="nav-link" data-view="incidents" title="Incident Centre">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+        <button type="button" class="nav-link" data-view="incidents">
           <span class="nav-label">Incident Centre</span>
           <span id="navIncBadge" class="nav-pill" hidden>0</span>
         </button>
-        <button type="button" class="nav-link" data-view="analytics" title="Analytics">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18" /><path d="M7 15l4-4 4 3 5-7" /></svg>
+        <button type="button" class="nav-link" data-view="analytics">
           <span class="nav-label">Analytics</span>
         </button>
-        <button type="button" class="nav-link" data-view="settings" title="Settings">
-          <svg class="nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.44 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+        <button type="button" class="nav-link" data-view="settings">
           <span class="nav-label">Settings</span>
         </button>
       </nav>
 
-      <div class="sidebar-footer" aria-label="System telemetry summary">
-        <div class="sf-heading">SYSTEM TELEMETRY</div>
-        <div class="sys-mini-row">
-          <span id="sideMonDot" class="status-dot" aria-hidden="true"></span>
-          <span class="sf-k">Monitor</span>
-          <strong id="sideMonText" class="sf-v">Active</strong>
-        </div>
-        <div class="sys-mini-row">
-          <span id="sideConnDot" class="status-dot" aria-hidden="true"></span>
-          <span class="sf-k">Backend</span>
-          <strong id="sideConnText" class="sf-v">Connecting</strong>
-        </div>
-        <div class="sys-mini-row">
-          <span id="sideCamDot" class="status-dot" aria-hidden="true"></span>
-          <span class="sf-k">Camera</span>
-          <strong id="sideCamText" class="sf-v">--</strong>
-        </div>
-        <div class="sys-mini-row">
-          <span id="sideGpuDot" class="status-dot" aria-hidden="true"></span>
-          <span class="sf-k">GPU</span>
-          <strong id="sideGpuText" class="sf-v">Checking</strong>
-        </div>
+      <div class="sidebar-footer">
         <div class="sys-mini-row">
           <span id="sideCalDot" class="status-dot dot-warn" aria-hidden="true"></span>
-          <span class="sf-k">Health</span>
-          <strong id="sideHealthText" class="sf-v">Initializing</strong>
+          <span id="sideCalText">Uncalibrated (Relative)</span>
         </div>
-        <div id="sideCalText" class="sf-sub mono">Uncalibrated (Relative)</div>
+        <div class="sys-mini-row muted">
+          <span id="sideGpuText">Initializing GPU...</span>
+        </div>
       </div>
     </aside>
 
@@ -99,9 +65,8 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 id="pageTitle" class="page-title">Live Monitoring</h1>
+          <h1 id="pageTitle" class="page-title">Operations Overview</h1>
           <span id="topbarCamPill" class="cam-chip">--</span>
-          <span id="topModeBadge" class="tag mono">SAHI AUTO</span>
         </div>
 
         <div class="topbar-telemetry">
@@ -111,7 +76,7 @@
           </div>
           <div class="tel-chip mono">
             <span class="tel-k">FPS</span>
-            <span id="topFps">0.0 / 0.0</span>
+            <span id="topFps">0.0</span>
           </div>
           <div class="tel-chip mono">
             <span class="tel-k">Infer</span>
@@ -128,66 +93,97 @@
       </header>
 
       <main class="content">
-        <!-- 1. LIVE MONITORING (PRIMARY LANDING PAGE) -->
-        <section id="view-live" class="view active" aria-label="Live Monitoring">
+        <!-- 1. OPERATIONS OVERVIEW -->
+        <section id="view-overview" class="view active" aria-label="Operations Overview">
+          <div id="ovHeroBanner" class="status-banner sev-normal">
+            <div class="banner-left">
+              <div class="banner-kicker">SYSTEM OPERATIONAL STATUS</div>
+              <div id="ovHeadline" class="banner-title">Crowd Conditions Normal</div>
+              <div id="ovSubline" class="banner-sub">Automatic crowd intelligence monitoring active zones continuously.</div>
+            </div>
+            <div class="banner-actions">
+              <span id="ovCalStatusBadge" class="cal-pill">Relative Mode</span>
+              <button type="button" class="btn btn-primary" data-jump="live">Open Live Feed</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-block">
+              <span class="kpi-label">Total People Detected</span>
+              <span id="ovTotalPeople" class="kpi-num">0</span>
+              <span class="kpi-meta">Unique tracked detections</span>
+            </div>
+            <div class="kpi-block">
+              <span class="kpi-label">Active Cameras</span>
+              <span id="ovActiveCams" class="kpi-num">1</span>
+              <span id="ovActiveCamName" class="kpi-meta">--</span>
+            </div>
+            <div class="kpi-block">
+              <span class="kpi-label">Zones Requiring Attention</span>
+              <span id="ovAttnZones" class="kpi-num">0</span>
+              <span id="ovTotalZonesMeta" class="kpi-meta">of 0 configured zones</span>
+            </div>
+            <div class="kpi-block">
+              <span class="kpi-label">Critical Incidents</span>
+              <span id="ovCritCount" class="kpi-num kpi-crit">0</span>
+              <span id="ovTotalActiveInc" class="kpi-meta">0 active total</span>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="ov-col-main">
+              <section class="surface">
+                <div class="section-head">
+                  <div>
+                    <h2>Crowd Trend Over Time</h2>
+                    <p class="section-sub">Real-time tracked population across monitored zones</p>
+                  </div>
+                </div>
+                <div class="chart-frame"><canvas id="ovTrendChart"></canvas></div>
+              </section>
+
+              <section class="surface">
+                <div class="section-head">
+                  <div>
+                    <h2>Geographical Zone Overview</h2>
+                    <p class="section-sub">Spatial layout, auto-computed density, and severity per zone</p>
+                  </div>
+                  <button type="button" class="btn-link" data-jump="zones">Configure &amp; Calibrate</button>
+                </div>
+                <div class="ov-spatial-wrap">
+                  <svg id="ovZoneMapSvg" class="ov-zone-svg" viewBox="0 0 160 90" aria-label="Zone overview diagram"></svg>
+                  <div id="ovZoneSummaryList" class="ov-zone-table"></div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="surface ov-col-side">
+              <div class="section-head">
+                <div>
+                  <h2>Live Incident Timeline</h2>
+                  <p class="section-sub">Latest automatically generated alerts</p>
+                </div>
+                <button type="button" class="btn-link" data-jump="incidents">Full Log</button>
+              </div>
+              <div id="ovTimeline" class="timeline">
+                <div class="empty-state">No incidents recorded yet.</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 2. LIVE MONITORING -->
+        <section id="view-live" class="view" hidden aria-label="Live Monitoring">
           <div class="live-workspace">
-            <!-- Left Main Column (~68% width) -->
             <div class="live-stage-col">
               <div id="livePlayerShell" class="cinema-shell">
-                <div class="cinema-viewport">
-                  <div class="viewport-hud">
-                    <div class="hud-left">
-                      <span id="liveDot" class="status-dot" aria-hidden="true"></span>
-                      <strong id="liveCamTitle">Camera 01</strong>
-                      <span id="liveStreamBadge" class="tag-pill">LIVE</span>
-                    </div>
-                    <div class="hud-right mono">
-                      <span id="hudResLabel">1280px</span>
-                      <span class="hud-sep">|</span>
-                      <span id="hudFpsLabel">0.0 FPS</span>
-                    </div>
+                <div class="cinema-head">
+                  <div class="cinema-source">
+                    <span id="liveDot" class="status-dot" aria-hidden="true"></span>
+                    <strong id="liveCamTitle">Camera 01</strong>
+                    <span id="liveStreamBadge" class="tag-pill">LIVE</span>
                   </div>
-                  <div id="streamCanvasBox" class="stream-canvas-box">
-                    <img id="stream" alt="Live crowd surveillance stream">
-                  </div>
-                  <video id="replayVideo" class="replay-video" playsinline hidden></video>
-                  <div id="pausedBadge" class="viewport-pill" hidden>PAUSED</div>
-                  <div id="streamLoadingOverlay" class="viewport-loading" hidden>
-                    <span class="loading-spinner" aria-hidden="true"></span>
-                    <span id="streamLoadingText">Switching video source...</span>
-                  </div>
-                  <div id="streamErrorBanner" class="viewport-error" role="alert" hidden></div>
-                  <div id="streamPlaceholder" class="viewport-empty" hidden>Awaiting frames from video pipeline...</div>
-                </div>
-
-                <!-- Overlay Toggles Bar -->
-                <div class="overlay-bar" role="toolbar" aria-label="Detection overlay controls">
-                  <span class="bar-label">OVERLAYS</span>
-                  <div class="overlay-group">
-                    <button type="button" class="btn btn-xs btn-toggle active" data-overlay="boxes" aria-pressed="true">Boxes</button>
-                    <button type="button" class="btn btn-xs btn-toggle active" data-overlay="ids" aria-pressed="true">Track IDs</button>
-                    <button type="button" class="btn btn-xs btn-toggle" data-overlay="conf" aria-pressed="false">Confidence</button>
-                    <button type="button" class="btn btn-xs btn-toggle active" data-overlay="zones" aria-pressed="true">Zones</button>
-                    <button type="button" class="btn btn-xs btn-toggle active" data-overlay="heatmap" aria-pressed="true">Heatmap</button>
-                    <button type="button" class="btn btn-xs btn-toggle active" data-overlay="flow" aria-pressed="true">Vectors</button>
-                    <button type="button" class="btn btn-xs btn-toggle" data-overlay="debug" aria-pressed="false">Diagnostics</button>
-                  </div>
-                </div>
-
-                <!-- Bottom Camera, Playback & Source Selector Bar -->
-                <div class="source-deck">
-                  <div class="deck-group">
-                    <button id="playPauseBtn" type="button" class="btn btn-sm btn-primary">Pause</button>
-                    <button id="fullscreenBtn" type="button" class="btn btn-sm">Fullscreen</button>
-                    <span id="liveSourceStatusTxt" class="mono muted-sm">Active: --</span>
-                  </div>
-
-                  <div id="replaySeekWrap" class="seek-row" hidden>
-                    <input id="replaySeek" type="range" min="0" max="100" value="0" step="0.05" aria-label="Replay timeline">
-                    <span id="replayTimeLabel" class="mono time-txt">00:00 / 00:00</span>
-                  </div>
-
-                  <div class="deck-group deck-controls">
+                  <div class="cinema-controls-top">
                     <select id="liveSourceSelect" class="input-sm" aria-label="Select active camera or video source"></select>
                     <select id="replaySelect" class="input-sm" aria-label="Select recorded replay">
                       <option value="">Live Pipeline</option>
@@ -196,211 +192,84 @@
                       Upload Video
                       <input id="liveVideoUpload" type="file" accept=".mp4,.avi,.mov,.mkv,.webm" hidden>
                     </label>
+                  </div>
+                </div>
+
+                <div class="cinema-viewport">
+                  <div id="streamCanvasBox" class="stream-canvas-box">
+                    <img id="stream" alt="Live crowd surveillance stream">
+                  </div>
+                  <video id="replayVideo" class="replay-video" playsinline hidden></video>
+                  <div id="pausedBadge" class="viewport-pill" hidden>PAUSED</div>
+                  <div id="streamPlaceholder" class="viewport-empty" hidden>Awaiting frames from video pipeline...</div>
+                </div>
+
+                <div class="cinema-bar" role="toolbar" aria-label="Playback and overlay controls">
+                  <div class="bar-left">
+                    <button id="playPauseBtn" type="button" class="btn btn-sm btn-primary">Pause</button>
+                    <div id="replaySeekWrap" class="seek-row" hidden>
+                      <input id="replaySeek" type="range" min="0" max="100" value="0" step="0.05" aria-label="Replay timeline">
+                      <span id="replayTimeLabel" class="mono time-txt">00:00 / 00:00</span>
+                    </div>
                     <span id="liveUploadStatus" class="muted-sm"></span>
+                  </div>
+                  <div class="bar-right">
+                    <button type="button" class="btn btn-sm btn-toggle active" data-overlay="boxes" aria-pressed="true">Boxes &amp; IDs</button>
+                    <button type="button" class="btn btn-sm btn-toggle active" data-overlay="zones" aria-pressed="true">Zones</button>
+                    <button type="button" class="btn btn-sm btn-toggle active" data-overlay="heatmap" aria-pressed="true">Density Heatmap</button>
+                    <button type="button" class="btn btn-sm btn-toggle active" data-overlay="flow" aria-pressed="true">Flow</button>
+                    <button type="button" class="btn btn-sm btn-toggle" data-overlay="debug" aria-pressed="false">Diagnostics</button>
+                    <button id="fullscreenBtn" type="button" class="btn btn-sm btn-ghost-dark">Fullscreen</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Telemetry & Intelligence Sidebar (~32% width) -->
             <aside class="live-inspector-col">
-              <!-- Compact 4-Metric Telemetry Strip -->
-              <div class="mini-kpi-grid">
-                <div class="mini-kpi">
-                  <span class="mk-label">Detected People</span>
-                  <strong id="liveTotalPeople" class="mk-val mono">0</strong>
-                  <span id="liveTrackedSub" class="mk-sub mono">0 confirmed IDs</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mk-label">Crowd Severity</span>
-                  <div id="liveMaxSeverity" class="mk-sev"><span class="sev-pill normal">normal</span></div>
-                  <span id="liveAttZonesSub" class="mk-sub mono">0 attention zones</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mk-label">Throughput</span>
-                  <strong id="camStatFps" class="mk-val mono">0.0 / 0.0</strong>
-                  <span id="camStatInfer" class="mk-sub mono">0.0 ms infer</span>
-                </div>
-                <div class="mini-kpi">
-                  <span class="mk-label">RTX GPU / VRAM</span>
-                  <strong id="liveGpuTile" class="mk-val mono">--</strong>
-                  <span id="liveVramTile" class="mk-sub mono">--</span>
-                </div>
-              </div>
-
-              <!-- Zone-wise Population, Density & Severity -->
-              <section class="panel">
-                <div class="section-head">
-                  <h2>Zone Population &amp; Density</h2>
-                  <button type="button" class="btn-link" data-jump="zones">Manage</button>
-                </div>
-                <div id="liveZoneCards" class="stack-xs">
-                  <div class="empty-state">Waiting for zone telemetry...</div>
-                </div>
-              </section>
-
-              <!-- Detection Confidence & Active Track IDs -->
-              <section class="panel">
-                <div class="section-head">
-                  <h2>Detection &amp; Tracking Stream</h2>
-                  <span id="diagSahiBadge" class="tag mono">AUTO</span>
-                </div>
+              <section class="surface">
+                <h2>Camera Statistics</h2>
                 <div class="stat-list">
-                  <div class="stat-row"><span>Source / Device</span><strong id="camStatDevice" class="mono">--</strong></div>
-                  <div class="stat-row"><span>Confidence (Mean / Min-Max)</span><strong id="liveConfStats" class="mono">--</strong></div>
-                  <div class="stat-row"><span>Raw / Filtered / Lost</span><strong id="liveRawFilt" class="mono">0 / 0 / 0</strong></div>
+                  <div class="stat-row"><span>Active Source</span><strong id="camStatSource" class="mono">--</strong></div>
+                  <div class="stat-row"><span>Video / Detect FPS</span><strong id="camStatFps" class="mono">0.0 / 0.0</strong></div>
+                  <div class="stat-row"><span>YOLO Inference</span><strong id="camStatInfer" class="mono">0.0 ms</strong></div>
                   <div class="stat-row"><span>Stage Breakdown</span><strong id="camStatStages" class="mono">--</strong></div>
-                  <div class="stat-row"><span>Calibration</span><strong id="camStatCal" class="mono">--</strong></div>
-                </div>
-                <div class="ids-block">
-                  <div class="ids-head">
-                    <span>Active Tracking IDs</span>
-                    <span id="liveIdsCount" class="mono muted-sm">0</span>
-                  </div>
-                  <div id="liveActiveIdsWrap" class="id-chips">
-                    <span class="muted-sm">No active tracks</span>
-                  </div>
+                  <div class="stat-row"><span>Compute Device</span><strong id="camStatDevice" class="mono">--</strong></div>
+                  <div class="stat-row"><span>Calibration Mode</span><strong id="camStatCal">--</strong></div>
                 </div>
               </section>
 
-              <!-- Expanded Diagnostics Panel (shown when Diagnostics overlay is toggled) -->
-              <section id="diagPanel" class="panel panel-accent" hidden>
+              <section id="diagPanel" class="surface" hidden>
                 <div class="section-head">
-                  <h2>Diagnostics Inspector</h2>
-                  <span id="diagInfRes" class="tag mono">1280x1280</span>
+                  <h2>Detection Diagnostics</h2>
+                  <span id="diagSahiBadge" class="tag mono">FULL</span>
                 </div>
                 <div class="stat-list">
                   <div class="stat-row"><span>Raw / Filtered</span><strong id="diagRawFiltered" class="mono">0 / 0</strong></div>
                   <div class="stat-row"><span>Mean Confidence</span><strong id="diagMeanConf" class="mono">0.00</strong></div>
-                  <div class="stat-row"><span>Lost Track Buffer</span><strong id="diagLostTracks" class="mono">0</strong></div>
-                  <div class="stat-row"><span>Detect Latency</span><strong id="diagDetectMs" class="mono">0.0 ms</strong></div>
+                  <div class="stat-row"><span>Lost Tracks</span><strong id="diagLostTracks" class="mono">0</strong></div>
+                  <div class="stat-row"><span>Inference Res</span><strong id="diagInfRes" class="mono">--</strong></div>
+                  <div class="stat-row"><span>Detect Time</span><strong id="diagDetectMs" class="mono">0.0 ms</strong></div>
                   <div class="stat-row"><span>Active IDs</span><strong id="diagActiveIds" class="mono">--</strong></div>
-                  <div class="stat-row"><span>Active Source</span><strong id="camStatSource" class="mono">--</strong></div>
+                </div>
+              </section>
+
+              <section class="surface">
+                <div class="section-head">
+                  <h2>Zone Telemetry</h2>
+                  <button type="button" class="btn-link" data-jump="zones">Edit</button>
+                </div>
+                <div id="liveZoneCards" class="stack-sm">
+                  <div class="empty-state">Waiting for zone telemetry...</div>
                 </div>
               </section>
             </aside>
           </div>
         </section>
 
-        <!-- 2. OPERATIONS OVERVIEW -->
-        <section id="view-overview" class="view" hidden aria-label="Operations Overview">
-          <div id="ovHeroBanner" class="status-banner sev-normal">
-            <div class="banner-left">
-              <div class="banner-kicker">COMMAND STATUS</div>
-              <div id="ovHeadline" class="banner-title">Crowd Conditions Normal</div>
-              <div id="ovSubline" class="banner-sub">Automatic crowd intelligence monitoring active zones continuously.</div>
-            </div>
-            <div class="banner-actions">
-              <span id="ovCalStatusBadge" class="cal-pill">Relative Mode</span>
-              <button type="button" class="btn btn-sm btn-primary" data-jump="live">Open Live Monitoring</button>
-            </div>
-          </div>
-
-          <div class="kpi-strip kpi-strip-5">
-            <div class="kpi-block">
-              <span class="kpi-label">Detected People</span>
-              <span id="ovTotalPeople" class="kpi-num mono">0</span>
-              <span class="kpi-meta">Across monitored zones</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Active Cameras</span>
-              <span id="ovActiveCams" class="kpi-num mono">1</span>
-              <span id="ovActiveCamName" class="kpi-meta">--</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Zones Attention</span>
-              <span id="ovAttnZones" class="kpi-num mono">0</span>
-              <span id="ovTotalZonesMeta" class="kpi-meta">of 0 zones</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Active Incidents</span>
-              <span id="ovCritCount" class="kpi-num kpi-crit mono">0</span>
-              <span id="ovTotalActiveInc" class="kpi-meta">0 critical · 0 active</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">System Health</span>
-              <span id="ovSysHealthVal" class="kpi-num kpi-ok mono">OK</span>
-              <span id="ovSysHealthMeta" class="kpi-meta">--</span>
-            </div>
-          </div>
-
-          <div class="ov-dense-grid">
-            <section class="panel ov-span-2">
-              <div class="section-head">
-                <div>
-                  <h2>Crowd Population Trend</h2>
-                  <p class="section-sub">Real-time zone occupancy trajectory</p>
-                </div>
-              </div>
-              <div class="chart-frame"><canvas id="ovTrendChart"></canvas></div>
-            </section>
-
-            <section class="panel">
-              <div class="section-head">
-                <div>
-                  <h2>Severity Distribution</h2>
-                  <p class="section-sub">Zones &amp; active incident mix</p>
-                </div>
-              </div>
-              <div class="chart-frame chart-frame-sm"><canvas id="ovSevChart"></canvas></div>
-            </section>
-
-            <section class="panel">
-              <div class="section-head">
-                <div>
-                  <h2>Zone Occupancy vs Baseline</h2>
-                  <p class="section-sub">Live count compared with learned EMA</p>
-                </div>
-              </div>
-              <div class="chart-frame chart-frame-sm"><canvas id="ovCompChart"></canvas></div>
-            </section>
-
-            <section class="panel">
-              <div class="section-head">
-                <div>
-                  <h2>Spatial Zone Map</h2>
-                  <p class="section-sub">Live polygon coverage &amp; density</p>
-                </div>
-                <button type="button" class="btn-link" data-jump="zones">Configure</button>
-              </div>
-              <div class="ov-spatial-wrap">
-                <svg id="ovZoneMapSvg" class="ov-zone-svg" viewBox="0 0 160 90" aria-label="Zone overview diagram"></svg>
-                <div id="ovZoneSummaryList" class="ov-zone-table"></div>
-              </div>
-            </section>
-
-            <section class="panel">
-              <div class="section-head">
-                <div>
-                  <h2>Live Incident Feed</h2>
-                  <p class="section-sub">Latest automated alerts</p>
-                </div>
-                <button type="button" class="btn-link" data-jump="incidents">Incident Centre</button>
-              </div>
-              <div id="ovTimeline" class="timeline">
-                <div class="empty-state">No incidents recorded yet.</div>
-              </div>
-            </section>
-
-            <section class="panel ov-span-3">
-              <div class="section-head">
-                <h2>System &amp; GPU Health</h2>
-              </div>
-              <div id="ovSysHealthList" class="ov-health-strip">
-                <div class="ov-health-cell"><span>Compute Device</span><strong id="ovHealthDev" class="mono">--</strong></div>
-                <div class="ov-health-cell"><span>GPU Util / VRAM</span><strong id="ovHealthGpu" class="mono">--</strong></div>
-                <div class="ov-health-cell"><span>Video / Detect FPS</span><strong id="ovHealthFps" class="mono">--</strong></div>
-                <div class="ov-health-cell"><span>Inference Latency</span><strong id="ovHealthStage" class="mono">--</strong></div>
-                <div class="ov-health-cell"><span>Detection Mode</span><strong id="ovHealthDet" class="mono">--</strong></div>
-              </div>
-            </section>
-          </div>
-        </section>
-
         <!-- 3. ZONE MANAGEMENT & CALIBRATION -->
         <section id="view-zones" class="view" hidden aria-label="Zone Management">
           <div class="zones-layout">
-            <section class="panel zones-canvas-panel">
+            <section class="surface zones-canvas-panel">
               <div class="section-head">
                 <div>
                   <h2>Visual Zone &amp; Ground Calibration Canvas</h2>
@@ -429,7 +298,8 @@
             </section>
 
             <div class="zones-side-col">
-              <section id="zoneEditorPanel" class="panel">
+              <!-- Draw/Edit Zone Panel -->
+              <section id="zoneEditorPanel" class="surface">
                 <div class="section-head">
                   <h2 id="zoneFormHeading">Create Zone (Auto AI Thresholds)</h2>
                   <button id="newZoneResetBtn" type="button" class="btn btn-sm">New Zone</button>
@@ -445,24 +315,25 @@
                       <input id="zoneAreaInput" type="number" min="1" step="0.5" placeholder="Auto from calibration">
                     </div>
                     <div class="form-field">
-                      <label for="zoneLimitInput">Policy Override (people, optional)</label>
+                      <label for="zoneLimitInput">Optional Policy Override (people)</label>
                       <input id="zoneLimitInput" type="number" min="1" placeholder="Automatic (AI-driven)">
                     </div>
                   </div>
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-sm btn-primary">Save Zone</button>
-                    <button id="deleteZoneBtn" type="button" class="btn btn-sm btn-danger" hidden>Delete Zone</button>
+                    <button type="submit" class="btn btn-primary">Save Zone</button>
+                    <button id="deleteZoneBtn" type="button" class="btn btn-danger" hidden>Delete Zone</button>
                   </div>
                   <div id="zoneFormMsg" class="form-feedback" role="status"></div>
                 </form>
               </section>
 
-              <section id="calibrationPanel" class="panel" hidden>
+              <!-- One-Time Calibration Panel -->
+              <section id="calibrationPanel" class="surface" hidden>
                 <div class="section-head">
                   <h2>One-Time Ground-Plane Calibration</h2>
                   <span id="calBadge" class="cal-pill">Uncalibrated</span>
                 </div>
-                <p class="section-sub">Map 4 ground rectangle corners or 2 known reference points on the floor to compute physical m² automatically.</p>
+                <p class="section-sub">Map 4 ground rectangle corners (clockwise: top-left, top-right, bottom-right, bottom-left) or 2 known reference points on the floor to compute physical m² automatically.</p>
                 <form id="calibrationForm" class="clean-form">
                   <div class="form-field">
                     <label for="calModeSelect">Calibration Method</label>
@@ -487,26 +358,19 @@
                     <input id="calRefDistM" type="number" step="0.2" min="0.2" value="4.0">
                   </div>
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-sm btn-primary">Apply Calibration</button>
+                    <button type="submit" class="btn btn-primary">Apply Calibration</button>
                   </div>
                   <div id="calFormMsg" class="form-feedback" role="status"></div>
                 </form>
               </section>
-
-              <section class="panel">
-                <div class="section-head">
-                  <h2>Zone Population Trend</h2>
-                </div>
-                <div class="chart-frame chart-frame-xs"><canvas id="zoneTrendChart"></canvas></div>
-              </section>
             </div>
           </div>
 
-          <section class="panel">
+          <section class="surface">
             <div class="section-head">
               <div>
-                <h2>Zone Intelligence &amp; Density Comparison</h2>
-                <p class="section-sub">Population, physical or image-space density, local clustering, speed, slope, and AI status</p>
+                <h2>Zone Intelligence &amp; Comparison</h2>
+                <p class="section-sub">Automatically computed population, calibrated density / relative concentration, movement speed, and congestion state</p>
               </div>
             </div>
             <div class="table-scroll">
@@ -520,7 +384,7 @@
                     <th>Local Clustering</th>
                     <th>Avg Speed</th>
                     <th>Density Slope</th>
-                    <th>Status</th>
+                    <th>Congestion Status</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -534,33 +398,10 @@
 
         <!-- 4. INCIDENT CENTRE -->
         <section id="view-incidents" class="view" hidden aria-label="Incident Centre">
-          <div class="kpi-strip kpi-strip-5">
-            <div class="kpi-block">
-              <span class="kpi-label">Active Incidents</span>
-              <span id="incActiveCount" class="kpi-num mono">0</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Critical</span>
-              <span id="incCritCount" class="kpi-num kpi-crit mono">0</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">High Severity</span>
-              <span id="incHighCount" class="kpi-num kpi-high mono">0</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Moderate</span>
-              <span id="incModCount" class="kpi-num kpi-warn mono">0</span>
-            </div>
-            <div class="kpi-block">
-              <span class="kpi-label">Resolved</span>
-              <span id="incResCount" class="kpi-num kpi-ok mono">0</span>
-            </div>
-          </div>
-
-          <div class="panel">
+          <div class="surface">
             <div class="section-head wrap-head">
               <div>
-                <h2>Incident Register &amp; Snapshot Evidence</h2>
+                <h2>Incident Register &amp; Evidence</h2>
                 <p id="incSummaryLine" class="section-sub">0 active · 0 resolved</p>
               </div>
               <div class="filter-bar">
@@ -587,7 +428,7 @@
                       <th>Severity</th>
                       <th>Zone</th>
                       <th>Pop / Density</th>
-                      <th>Timestamp</th>
+                      <th>Detected At</th>
                       <th>Reason</th>
                       <th>Status</th>
                       <th>Actions</th>
@@ -609,10 +450,10 @@
 
         <!-- 5. ANALYTICS -->
         <section id="view-analytics" class="view" hidden aria-label="Analytics">
-          <div class="panel toolbar-surface">
+          <div class="surface toolbar-surface">
             <div>
-              <h2>Stored Crowd, Congestion &amp; Incident Analytics</h2>
-              <p class="section-sub">Historical SQLite telemetry, learned zone baselines, movement velocity, and alert distribution</p>
+              <h2>Stored Crowd &amp; Congestion Analytics</h2>
+              <p class="section-sub">Backed by real persisted measurements in SQLite and learned zone baselines</p>
             </div>
             <div class="btn-row" id="anRangeGroup">
               <button type="button" class="btn btn-sm active" data-sec="300">5 min</button>
@@ -623,29 +464,25 @@
           </div>
 
           <div class="analytics-grid">
-            <section class="panel">
+            <section class="surface">
               <h2>Population Over Time</h2>
               <div class="chart-frame"><canvas id="anPopChart"></canvas></div>
             </section>
-            <section class="panel">
-              <h2>Density &amp; Concentration Trends</h2>
+            <section class="surface">
+              <h2>Density / Concentration Trends</h2>
               <div class="chart-frame"><canvas id="anDensChart"></canvas></div>
             </section>
-            <section class="panel">
-              <h2>Zone Comparison: Peak vs Baseline</h2>
+            <section class="surface">
+              <h2>Zone Comparison &amp; Learned Baseline</h2>
               <div class="chart-frame"><canvas id="anZoneCompChart"></canvas></div>
             </section>
-            <section class="panel">
-              <h2>Movement Speed History</h2>
+            <section class="surface">
+              <h2>Movement Speed &amp; Historical Incidents</h2>
               <div class="chart-frame"><canvas id="anSpeedIncChart"></canvas></div>
-            </section>
-            <section class="panel an-full-span">
-              <h2>Historical Incident Breakdown by Zone &amp; Severity</h2>
-              <div class="chart-frame chart-frame-sm"><canvas id="anIncHistChart"></canvas></div>
             </section>
           </div>
 
-          <section class="panel">
+          <section class="surface">
             <h2>Peak Congestion Periods &amp; Baseline Summary</h2>
             <div class="table-scroll">
               <table class="data-table">
@@ -670,12 +507,12 @@
 
         <!-- 6. SETTINGS -->
         <section id="view-settings" class="view" hidden aria-label="Settings">
-          <div class="settings-grid">
-            <section class="panel">
+          <div class="settings-stack">
+            <section class="surface">
               <div class="section-head">
                 <div>
                   <h2>Camera &amp; Video Source Configuration</h2>
-                  <p class="section-sub">Switch live cameras, stored clips, or upload a surveillance file</p>
+                  <p class="section-sub">Switch live cameras, existing video files, or upload a new surveillance clip</p>
                 </div>
               </div>
               <div class="settings-row">
@@ -683,37 +520,37 @@
                   <label for="setCameraSelect">Available Sources</label>
                   <select id="setCameraSelect"></select>
                 </div>
-                <button id="setSwitchCamBtn" type="button" class="btn btn-sm btn-primary">Activate</button>
-                <label class="btn btn-sm">
-                  Upload Video
+                <button id="setSwitchCamBtn" type="button" class="btn btn-primary">Activate Source</button>
+                <label class="btn">
+                  Upload Video File
                   <input id="setVideoUpload" type="file" accept=".mp4,.avi,.mov,.mkv,.webm" hidden>
                 </label>
               </div>
               <div id="setSourceMsg" class="form-feedback"></div>
             </section>
 
-            <section class="panel">
+            <section class="surface">
               <div class="section-head">
                 <div>
                   <h2>System Health &amp; Calibration Status</h2>
-                  <p class="section-sub">Hardware acceleration, pipeline speed, and calibration</p>
+                  <p class="section-sub">Hardware inference state, real-time throughput, and active perspective calibration</p>
                 </div>
               </div>
               <div class="health-grid">
-                <div class="health-item"><span>Compute Device</span><strong id="setDevHealth" class="mono">--</strong></div>
-                <div class="health-item"><span>GPU Util / VRAM</span><strong id="setGpuHealth" class="mono">--</strong></div>
-                <div class="health-item"><span>Video / Detect FPS</span><strong id="setFpsHealth" class="mono">--</strong></div>
-                <div class="health-item"><span>Calibration Status</span><strong id="setCalHealth" class="mono">--</strong></div>
+                <div class="health-item"><span>Compute Device</span><strong id="setDevHealth">--</strong></div>
+                <div class="health-item"><span>GPU Utilization / VRAM</span><strong id="setGpuHealth">--</strong></div>
+                <div class="health-item"><span>Video / Detect FPS</span><strong id="setFpsHealth">--</strong></div>
+                <div class="health-item"><span>Calibration Status</span><strong id="setCalHealth">--</strong></div>
               </div>
             </section>
 
-            <form id="settingsForm" class="panel settings-full">
+            <form id="settingsForm" class="surface">
               <div class="section-head">
                 <div>
                   <h2>Detection, Intelligence Policy &amp; Notification Settings</h2>
-                  <p class="section-sub">Physical density thresholds (p/m²), persistence windows, detection frequency, and alert routing</p>
+                  <p class="section-sub">Documented physical density guidance (p/m²), persistence windows, and alert preferences</p>
                 </div>
-                <button type="submit" class="btn btn-sm btn-primary">Save Settings</button>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
               </div>
 
               <div class="settings-fields-grid">
@@ -747,7 +584,7 @@
                 </div>
                 <div class="form-field">
                   <label for="cfgDetConf">YOLO Confidence Floor</label>
-                  <input id="cfgDetConf" type="number" step="0.02" min="0.05" max="0.95">
+                  <input id="cfgDetConf" type="number" step="0.05" min="0.05" max="0.95">
                 </div>
                 <div class="form-field">
                   <label for="cfgNotifSev">Audio Notification Min Severity</label>
