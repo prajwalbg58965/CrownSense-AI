@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd Sense — Operator Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #2d3643;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --low: #3fb950;
+      --low-bg: rgba(63, 185, 80, 0.14);
+      --medium: #d29922;
+      --medium-bg: rgba(210, 153, 34, 0.16);
+      --high: #f85149;
+      --high-bg: rgba(248, 81, 73, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--low);
+    }
+    .status-dot.offline { background: var(--high); }
+    main {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.35fr) minmax(320px, 1fr);
+      gap: 16px;
+      padding: 16px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stream-wrap {
+      position: relative;
+      background: #090c10;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #stream {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .zone-card {
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .zone-card.low { border-color: var(--low); background: var(--low-bg); }
+    .zone-card.medium { border-color: var(--medium); background: var(--medium-bg); }
+    .zone-card.high { border-color: var(--high); background: var(--high-bg); }
+    .zone-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .zone-count { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+    .zone-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .badge.low { color: var(--low); }
+    .badge.medium { color: var(--medium); }
+    .badge.high { color: var(--high); }
+    .chart-box { position: relative; height: 220px; }
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .alert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--muted);
+      font-size: 0.88rem;
+    }
+    .alert-item.low { border-left-color: var(--low); }
+    .alert-item.medium { border-left-color: var(--medium); }
+    .alert-item.high { border-left-color: var(--high); }
+    .alert-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .alert-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    button:hover { background: #293240; }
+    button.confirm { border-color: var(--low); color: var(--low); }
+    button.dismiss { border-color: var(--muted); color: var(--muted); }
+    .empty { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Crowd Sense — Operator Decision-Support Dashboard</h1>
+    <div class="meta">
+      <span id="connDot" class="status-dot"></span>
+      <span id="connText">Connecting...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stack">
+      <div class="card">
+        <h2>Live Camera &amp; Density Heatmap</h2>
+        <div class="stream-wrap">
+          <img id="stream" src="/api/stream" alt="Live annotated crowd surveillance feed">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Zone Counts Over Time</h2>
+        <div class="chart-box">
+          <canvas id="countChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div class="card">
+        <h2>Zone Risk Overview</h2>
+        <div id="zones" class="zones-grid">
+          <div class="empty">Waiting for pipeline data...</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Alerts (Human Verification Required)</h2>
+        <div id="alerts" class="alert-list">
+          <div class="empty">No alerts yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MAX_POINTS = 60;
+    const PALETTE = ['#58a6ff', '#3fb950', '#d29922', '#f778ba', '#a371f7', '#79c0ff'];
+    const zonesEl = document.getElementById('zones');
+    const alertsEl = document.getElementById('alerts');
+    const connDot = document.getElementById('connDot');
+    const connText = document.getElementById('connText');
+
+    let countChart = null;
+    if (window.Chart) {
+      const ctx = document.getElementById('countChart').getContext('2d');
+      countChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels: [], datasets: [] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          scales: {
+            x: { ticks: { color: '#8b949e', maxTicksLimit: 8 }, grid: { color: '#21262d' } },
+            y: { beginAtZero: true, ticks: { color: '#8b949e', precision: 0 }, grid: { color: '#21262d' } }
+          },
+          plugins: {
+            legend: { labels: { color: '#e6edf3' } }
+          }
+        }
+      });
+    }
+
+    function updateChart(zones) {
+      if (!countChart) return;
+      const entries = Object.entries(zones);
+      if (entries.length === 0) return;
+
+      const label = new Date().toLocaleTimeString([], { hour12: false });
+      countChart.data.labels.push(label);
+      if (countChart.data.labels.length > MAX_POINTS) {
+        countChart.data.labels.shift();
+      }
+
+      entries.forEach(([zoneName, info], idx) => {
+        let ds = countChart.data.datasets.find(d => d.label === `Zone ${zoneName}`);
+        if (!ds) {
+          const color = PALETTE[idx % PALETTE.length];
+          ds = {
+            label: `Zone ${zoneName}`,
+            data: new Array(countChart.data.labels.length - 1).fill(null),
+            borderColor: color,
+            backgroundColor: color,
+            tension: 0.25,
+            pointRadius: 1.5,
+            borderWidth: 2
+          };
+          countChart.data.datasets.push(ds);
+        }
+        ds.data.push(info.count);
+        if (ds.data.length > MAX_POINTS) {
+          ds.data.shift();
+        }
+      });
+      countChart.update('none');
+    }
+
+    function renderZones(zones) {
+      const entries = Object.entries(zones);
+      if (entries.length === 0) {
+        zonesEl.innerHTML = '<div class="empty">Waiting for pipeline data...</div>';
+        return;
+      }
+      zonesEl.innerHTML = entries.map(([name, v]) => `
+        <div class="zone-card ${v.risk}">
+          <div class="zone-title">
+            <span>Zone ${name}</span>
+            <span class="badge ${v.risk}">${v.risk}</span>
+          </div>
+          <div class="zone-count">${v.count}</div>
+          <div class="zone-sub">Risk score: ${v.score}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAlerts(alerts) {
+      if (!alerts || alerts.length === 0) {
+        alertsEl.innerHTML = '<div class="empty">No alerts yet.</div>';
+        return;
+      }
+      alertsEl.innerHTML = alerts.slice().reverse().map(a => {
+        const ts = new Date((a.ts || 0) * 1000).toLocaleTimeString([], { hour12: false });
+        return `
+          <div class="alert-item ${a.risk}">
+            <div>
+              <div><strong>[${a.kind}]</strong> ${a.message}</div>
+              <div class="alert-meta">Status: <b>${a.status}</b> &bull; ${ts}</div>
+            </div>
+            <div class="alert-actions">
+              <button class="confirm" onclick="act(${a.id}, 'confirmed')">Confirm</button>
+              <button class="dismiss" onclick="act(${a.id}, 'dismissed')">Dismiss</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function tick() {
+      try {
+        const res = await fetch('/api/state');
+        if (!res.ok) throw new Error(res.statusText);
+        const s = await res.json();
+        connDot.classList.remove('offline');
+        connText.textContent = `Live • ${new Date().toLocaleTimeString([], { hour12: false })}`;
+        renderZones(s.zones || {});
+        updateChart(s.zones || {});
+        renderAlerts(s.alerts || []);
+      } catch (err) {
+        connDot.classList.add('offline');
+        connText.textContent = 'Reconnecting...';
+      }
+    }
+
+    async function act(id, status) {
+      await fetch(`/api/alerts/${id}/${status}`, { method: 'POST' });
+      tick();
+    }
+
+    setInterval(tick, 1000);
+    tick();
+  </script>
+</body>
+</html>

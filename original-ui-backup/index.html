@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd Sense — Operator Console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="connDot" class="status-dot offline" aria-hidden="true"></span>
+      <h1>Crowd Sense</h1>
+      <span id="connText" class="conn-label" aria-live="polite">Connecting...</span>
+    </div>
+
+    <div class="telemetry" aria-label="Pipeline telemetry">
+      <div class="metric">
+        <span class="metric-label">Backend</span>
+        <span id="metricBackend" class="metric-value badge-pill">--</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">FPS</span>
+        <span id="metricFps" class="metric-value">0.0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Inference</span>
+        <span id="metricInfer" class="metric-value">0.0 ms</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Total People</span>
+        <span id="metricTotal" class="metric-value total-value">0</span>
+      </div>
+      <button
+        id="soundToggle"
+        type="button"
+        class="btn btn-ghost"
+        aria-pressed="false"
+        title="Toggle sound alert for new HIGH risk alerts"
+      >
+        Sound: Muted
+      </button>
+    </div>
+  </header>
+
+  <main class="console-grid">
+    <section class="primary-col">
+      <article id="videoPanel" class="card video-card">
+        <div class="panel-header">
+          <h2>Live Surveillance Feed</h2>
+          <div class="video-controls" role="toolbar" aria-label="Video overlay controls">
+            <button type="button" class="btn btn-toggle active" data-overlay="heatmap" aria-pressed="true">
+              Heatmap
+            </button>
+            <button type="button" class="btn btn-toggle active" data-overlay="boxes" aria-pressed="true">
+              Boxes
+            </button>
+            <button type="button" class="btn btn-toggle active" data-overlay="zones" aria-pressed="true">
+              Zones
+            </button>
+            <button id="fullscreenBtn" type="button" class="btn btn-ghost" aria-label="Toggle fullscreen video">
+              Fullscreen
+            </button>
+          </div>
+        </div>
+
+        <div class="stream-frame">
+          <img
+            id="stream"
+            src="/api/stream?heatmap=1&amp;boxes=1&amp;zones=1"
+            alt="Live crowd surveillance stream with overlays"
+          >
+          <div id="streamPlaceholder" class="stream-placeholder" hidden>
+            Waiting for video frames...
+          </div>
+        </div>
+      </article>
+
+      <div class="charts-row">
+        <article class="card">
+          <div class="panel-header">
+            <h2>Counts per Zone</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="countChart" aria-label="Line chart of people count per zone over time"></canvas>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="panel-header">
+            <h2>Risk Score per Zone</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="riskChart" aria-label="Line chart of risk score per zone over time"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <section class="placeholders" aria-label="Upcoming detection modules">
+        <details class="card placeholder-card">
+          <summary>
+            <span>Weapon detection</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 4: Custom YOLO firearm &amp; knife detection with look-alike negative filtering and unattended bag tracking.
+          </p>
+        </details>
+
+        <details class="card placeholder-card">
+          <summary>
+            <span>Public reports</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 5: Crowd incident intake form &amp; bot with DistilBERT urgency triage cross-checked against live zones.
+          </p>
+        </details>
+
+        <details class="card placeholder-card">
+          <summary>
+            <span>Medical emergency</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 6: Pose-based fall/collapse detection with nearest hospitals, distances, and emergency contact routing.
+          </p>
+        </details>
+      </section>
+    </section>
+
+    <aside class="side-col">
+      <article class="card">
+        <div class="panel-header">
+          <h2>Zones</h2>
+          <span id="zoneLimitLabel" class="muted">Limit: --</span>
+        </div>
+        <div id="zones" class="zones-list">
+          <div class="empty">Waiting for pipeline data...</div>
+        </div>
+      </article>
+
+      <article class="card alerts-card">
+        <div class="panel-header">
+          <h2>Alerts</h2>
+          <span id="pendingBadge" class="pending-counter">0 pending</span>
+        </div>
+        <div id="alerts" class="alerts-list" aria-live="polite">
+          <div class="empty">No alerts yet.</div>
+        </div>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>

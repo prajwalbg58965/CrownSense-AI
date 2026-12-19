@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd Sense — Operator Console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="connDot" class="status-dot offline" aria-hidden="true"></span>
+      <h1>Crowd Sense</h1>
+      <span id="connText" class="conn-label" aria-live="polite">Connecting...</span>
+    </div>
+
+    <div class="telemetry" aria-label="Pipeline telemetry">
+      <div class="metric">
+        <span class="metric-label">Device</span>
+        <span id="metricDevice" class="metric-value badge-pill">--</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">GPU</span>
+        <span id="metricGpuStats" class="metric-value">--</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Backend</span>
+        <span id="metricBackend" class="metric-value badge-pill">--</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Video FPS</span>
+        <span id="metricVideoFps" class="metric-value">0.0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Detect FPS</span>
+        <span id="metricDetectFps" class="metric-value">0.0</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Inference</span>
+        <span id="metricInfer" class="metric-value">0.0 ms</span>
+      </div>
+      <div class="metric metric-stages">
+        <span class="metric-label">Stages</span>
+        <span id="metricStages" class="metric-value stage-text">--</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Total People</span>
+        <span id="metricTotal" class="metric-value total-value">0</span>
+      </div>
+      <button
+        id="soundToggle"
+        type="button"
+        class="btn btn-ghost"
+        aria-pressed="false"
+        title="Toggle sound alert for new HIGH or CRITICAL alerts"
+      >
+        Sound: Muted
+      </button>
+    </div>
+  </header>
+
+  <main class="console-grid">
+    <section class="primary-col">
+      <article id="videoPanel" class="card video-card">
+        <div class="panel-header">
+          <div class="feed-title-row">
+            <h2 id="feedHeading">Live Surveillance Feed</h2>
+            <select id="replaySelect" class="replay-select" aria-label="Select live feed or recorded replay">
+              <option value="">Live Feed</option>
+            </select>
+          </div>
+          <span id="streamInfoPill" class="muted">Synchronized overlay stream</span>
+        </div>
+
+        <div id="videoPlayerShell" class="video-player-shell">
+          <div class="stream-frame">
+            <div id="streamCanvasBox" class="stream-canvas-box">
+              <img
+                id="stream"
+                src="/api/stream?heatmap=1&amp;boxes=1&amp;zones=1"
+                alt="Live crowd surveillance stream with overlays"
+              >
+              <svg
+                id="zoneDrawSvg"
+                class="zone-draw-svg"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                hidden
+              ></svg>
+            </div>
+            <video id="replayVideo" class="replay-video" playsinline hidden></video>
+            <div id="pausedBadge" class="paused-pill" hidden>PAUSED</div>
+            <div id="streamPlaceholder" class="stream-placeholder" hidden>
+              Waiting for video frames...
+            </div>
+          </div>
+
+          <div class="player-controls-bar" role="toolbar" aria-label="Video player controls">
+            <div class="player-transport">
+              <button id="playPauseBtn" type="button" class="btn btn-play" aria-label="Pause video">
+                Pause
+              </button>
+              <div id="replaySeekWrap" class="replay-seek-wrap" hidden>
+                <input id="replaySeek" type="range" min="0" max="100" value="0" step="0.05" aria-label="Seek replay">
+                <span id="replayTimeLabel" class="replay-time">00:00 / 00:00</span>
+              </div>
+            </div>
+            <div class="video-controls" role="toolbar" aria-label="Video overlay controls">
+              <button type="button" class="btn btn-toggle active" data-overlay="heatmap" aria-pressed="true">
+                Heatmap
+              </button>
+              <button type="button" class="btn btn-toggle active" data-overlay="boxes" aria-pressed="true">
+                Boxes
+              </button>
+              <button type="button" class="btn btn-toggle active" data-overlay="zones" aria-pressed="true">
+                Zones
+              </button>
+              <button type="button" class="btn btn-toggle" data-overlay="debug" aria-pressed="false" title="Show track state label">
+                Debug
+              </button>
+              <button id="editZonesBtn" type="button" class="btn btn-ghost" aria-pressed="false">
+                Edit zones
+              </button>
+              <button id="fullscreenBtn" type="button" class="btn btn-ghost" aria-label="Toggle fullscreen video">
+                Fullscreen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="zoneEditor" class="zone-editor" hidden>
+          <div class="zone-editor-row">
+            <span class="muted">Click video to add polygon points (min 3).</span>
+            <span id="drawPointCount" class="muted">0 points</span>
+          </div>
+          <div class="zone-editor-row">
+            <input id="newZoneName" type="text" placeholder="Zone name (e.g. C)" aria-label="Zone name">
+            <input id="newZoneLimit" type="number" min="1" value="15" aria-label="Zone limit">
+            <button id="undoPointBtn" type="button" class="btn">Undo</button>
+            <button id="clearPointsBtn" type="button" class="btn">Clear</button>
+            <button id="saveZoneBtn" type="button" class="btn btn-confirm">Save zone</button>
+          </div>
+          <div id="zoneEditorMsg" class="zone-editor-msg" role="status"></div>
+          <div id="zoneEditorList" class="zone-editor-list"></div>
+        </div>
+      </article>
+
+      <div class="charts-row">
+        <article class="card">
+          <div class="panel-header">
+            <h2>Counts per Zone</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="countChart" aria-label="Line chart of people count per zone over time"></canvas>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="panel-header">
+            <h2>Risk Score per Zone</h2>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="riskChart" aria-label="Line chart of risk score per zone over time"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <section class="placeholders" aria-label="Upcoming detection modules">
+        <details class="card placeholder-card">
+          <summary>
+            <span>Weapon detection</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 4: Custom YOLO firearm &amp; knife detection with look-alike negative filtering and unattended bag tracking.
+          </p>
+        </details>
+
+        <details class="card placeholder-card">
+          <summary>
+            <span>Public reports</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 5: Crowd incident intake form &amp; bot with DistilBERT urgency triage cross-checked against live zones.
+          </p>
+        </details>
+
+        <details class="card placeholder-card">
+          <summary>
+            <span>Medical emergency</span>
+            <span class="coming-soon">coming soon</span>
+          </summary>
+          <p class="placeholder-body">
+            Phase 6: Pose-based fall/collapse detection with nearest hospitals, distances, and emergency contact routing.
+          </p>
+        </details>
+      </section>
+    </section>
+
+    <aside class="side-col">
+      <article class="card">
+        <div class="panel-header">
+          <h2>Zones</h2>
+          <div class="zone-header-meta">
+            <span id="hottestBadge" class="hottest-badge" hidden>Hottest: --</span>
+            <span id="zoneLimitLabel" class="muted">Per-zone limits</span>
+          </div>
+        </div>
+        <div id="zones" class="zones-list">
+          <div class="empty">Waiting for pipeline data...</div>
+        </div>
+      </article>
+
+      <article class="card alerts-card">
+        <div class="panel-header">
+          <h2>Alerts</h2>
+          <span id="pendingBadge" class="pending-counter">0 pending</span>
+        </div>
+        <div id="alerts" class="alerts-list" aria-live="polite">
+          <div class="empty">No alerts yet.</div>
+        </div>
+      </article>
+    </aside>
+  </main>
+</body>
+</html>
